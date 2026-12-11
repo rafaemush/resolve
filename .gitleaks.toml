@@ -1,0 +1,14 @@
+# Known false positives: eval fixture files are keyed by SHA-256 cache keys, and tests use fake keys.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "eval fixture cache keys and test-only fake keys"
+paths = [
+  '''evals/fixtures/.*\.json''',
+  '''tests/.*\.test\.ts''',
+  '''evals/whop\.ts''',
+]
+regexes = [
+  '''rsl_test_''',
+]
